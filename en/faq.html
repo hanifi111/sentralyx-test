@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="canonical" href="https://www.sentralyx.com/en/faq.html">
+    
+    <title>Sentralyx | Frequently Asked Questions - Technical Support and User Guide</title>
+    <meta name="description" content="Frequently asked questions about Sentralyx trading terminal. Security, technical stability, Thread Watchdog, Atomic Write, HWID encryption and more.">
+    <meta name="keywords" content="sentralyx faq, frequently asked questions, security, technical support, thread watchdog, atomic write, hwid encryption, gtc orders">
+
+    <link rel="icon" type="image/x-icon" href="../sentralyx_favicon.ico">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    
+    <style>
+        /* FAQ Page Specific Styles */
+        .faq-hero {
+            padding: 120px 0 60px;
+            background: radial-gradient(circle at top right, rgba(47, 177, 127, 0.12), transparent);
+            position: relative;
+        }
+        
+        .faq-section {
+            padding: 80px 0;
+        }
+        
+        .faq-category {
+            background: var(--panel-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .category-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--accent-blue);
+        }
+        
+        .category-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--signal-buy));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+            margin-right: 20px;
+        }
+        
+        .category-title {
+            color: var(--text-main);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0;
+        }
+        
+        .accordion-item {
+            background: var(--panel-dark);
+            border: 1px solid var(--border-color);
+            margin-bottom: 10px;
+            border-radius: 10px !important;
+            overflow: hidden;
+        }
+        
+        .accordion-button {
+            background: var(--panel-dark);
+            color: var(--text-main);
+            border: none;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .accordion-button:not(.collapsed) {
+            background: linear-gradient(135deg, var(--accent-blue), var(--signal-buy));
+            color: white;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+        }
+        
+        .accordion-button:focus {
+            box-shadow: 0 0 0 0.25rem rgba(52, 152, 219, 0.25);
+            border: none;
+        }
+        
+        .accordion-body {
+            background: var(--panel-dark);
+            color: var(--text-secondary);
+            padding: 25px;
+            line-height: 1.7;
+        }
+        
+        .technical-term {
+            background: rgba(52, 152, 219, 0.1);
+            border: 1px solid var(--accent-blue);
+            border-radius: 6px;
+            padding: 3px 8px;
+            color: var(--accent-blue);
+            font-weight: 600;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+        
+        .security-highlight {
+            background: rgba(231, 76, 60, 0.1);
+            border-left: 4px solid #e74c3c;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .stability-highlight {
+            background: rgba(46, 204, 113, 0.1);
+            border-left: 4px solid #2ecc71;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .cta-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, rgba(47, 177, 127, 0.1), rgba(52, 152, 219, 0.1));
+            text-align: center;
+        }
+        
+        .cta-button {
+            background: linear-gradient(135deg, var(--accent-blue), var(--signal-buy));
+            color: white;
+            padding: 15px 40px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 25px rgba(52, 152, 219, 0.4);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(52, 152, 219, 0.5);
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            .faq-hero {
+                padding: 100px 0 40px;
+            }
+            
+            .faq-section {
+                padding: 60px 0;
+            }
+            
+            .faq-category {
+                padding: 20px;
+                margin-bottom: 20px;
+            }
+            
+            .category-header {
+                margin-bottom: 20px;
+            }
+            
+            .category-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 1.1rem;
+                margin-right: 15px;
+            }
+            
+            .category-title {
+                font-size: 1.2rem;
+            }
+            
+            .accordion-button {
+                padding: 15px;
+                font-size: 0.9rem;
+            }
+            
+            .accordion-body {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="main-header"></header>
+
+    <!-- Legal Disclaimer -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="alert alert-warning" style="background: rgba(255, 193, 7, 0.1); border: 1px solid #ffc107; border-radius: 10px; padding: 20px;">
+                <div class="d-flex align-items-start">
+                    <i class="fas fa-exclamation-triangle me-3" style="color: #ffc107; font-size: 1.5rem; margin-top: 2px;"></i>
+                    <div>
+                        <h5 class="mb-2" style="color: #ffc107; font-weight: 600;">Legal Disclaimer</h5>
+                        <p class="mb-0 text-secondary">
+                            Sentralyx is a trading terminal and does not provide investment advisory services. The information contained herein is provided solely to explain the technical features of the software. It does not constitute investment advice. You are solely responsible for your financial decisions. Cryptocurrency markets involve high risk.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq-hero">
+        <div class="container">
+            <div class="text-center">
+                <h1 class="display-3 mb-4">Frequently Asked Questions</h1>
+                <p class="lead text-secondary mb-5">
+                    Technical and operational questions about Sentralyx trading terminal. 
+                    Security, stability, and user guide.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq-section">
+        <div class="container">
+            
+            <!-- Security & Privacy Category -->
+            <div class="faq-category">
+                <div class="category-header">
+                    <div class="category-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h2 class="category-title">Security & Privacy</h2>
+                </div>
+                
+                <div class="accordion" id="securityAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#security1">
+                                What happens to my positions if my internet disconnects?
+                            </button>
+                        </h2>
+                        <div id="security1" class="accordion-collapse collapse show" data-bs-parent="#securityAccordion">
+                            <div class="accordion-body">
+                                <p>When your internet connection is lost, your positions remain completely secure. Sentralyx operates with <span class="technical-term">GTC Orders</span> (Good Till Canceled) and <span class="technical-term">Server-Side Protection</span> principles:</p>
+                                
+                                <div class="security-highlight">
+                                    <strong>✅ SL/TP Protection:</strong> Stop Loss and Take Profit orders are stored directly on the exchange server and remain active whether or not you have an internet connection.
+                                </div>
+                                
+                                <ul>
+                                    <li><strong>SL (Stop Loss):</strong> When price reaches your stop level, the position automatically closes.</li>
+                                    <li><strong>TP (Take Profit):</strong> When target price is reached, your profit is realized.</li>
+                                    <li><strong>Global Stop:</strong> In emergency situations, you can safely close all positions.</li>
+                                </ul>
+                                
+                                <p><strong>Important:</strong> During internet outages, new orders cannot be sent (security measure), but existing positions are protected on the server side.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#security2">
+                                How are my API keys protected?
+                            </button>
+                        </h2>
+                        <div id="security2" class="accordion-collapse collapse" data-bs-parent="#securityAccordion">
+                            <div class="accordion-body">
+                                <p>Your API keys are protected with maximum security using <span class="technical-term">HWID encryption</span>:</p>
+                                
+                                <div class="security-highlight">
+                                    <strong>🔐 Dual-Layer Encryption:</strong> Hardware ID (HWID) and Fernet symmetric encryption combination.
+                                </div>
+                                
+                                <ul>
+                                    <li><strong>HWID Binding:</strong> Each license is specific to a particular hardware. It won't work on different machines.</li>
+                                    <li><strong>Local Storage:</strong> API keys are never sent to cloud or third-party servers.</li>
+                                    <li><strong>Fernet Encryption:</strong> AES-128 based, URL-safe encryption standard is used.</li>
+                                    <li><strong>Regulatory Compliance:</strong> Fully compliant with GDPR and KVKK data protection laws.</li>
+                                </ul>
+                                
+                                <p><strong>Additional Security:</strong> Your API keys can only be decrypted with your machine's <span class="technical-term">HWID</span>, making unauthorized access impossible.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#security3">
+                                Is my data stored in the cloud?
+                            </button>
+                        </h2>
+                        <div id="security3" class="accordion-collapse collapse" data-bs-parent="#securityAccordion">
+                            <div class="accordion-body">
+                                <p><strong>No.</strong> Sentralyx operates with a <strong>Privacy-First</strong> design principle:</p>
+                                
+                                <ul>
+                                    <li><strong>Strategy Data:</strong> Your profit strategies and indicator settings are stored only locally.</li>
+                                    <li><strong>Trade History:</strong> Backtest results and optimization data remain confidential.</li>
+                                    <li><strong>Competitor Protection:</strong> Your algorithmic trading logic cannot be leaked to brokers or competitors.</li>
+                                    <li><strong>Data Transfer:</strong> Critical data is never transmitted over the internet.</li>
+                                </ul>
+                                
+                                <div class="security-highlight">
+                                    <strong>🛡️ Zero Intermediary Risk:</strong> All critical operations and data are kept locally for maximum security.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Technical Stability Category -->
+            <div class="faq-category">
+                <div class="category-header">
+                    <div class="category-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h2 class="category-title">Technical Stability (Self-Healing)</h2>
+                </div>
+                
+                <div class="accordion" id="stabilityAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#stability1">
+                                How does the system recover from error conditions?
+                            </button>
+                        </h2>
+                        <div id="stability1" class="accordion-collapse collapse show" data-bs-parent="#stabilityAccordion">
+                            <div class="accordion-body">
+                                <p>Sentralyx has self-healing capabilities with the <span class="technical-term">ThreadWatchdog</span> system:</p>
+                                
+                                <div class="stability-highlight">
+                                    <strong>🔄 24/7 Automatic Monitoring:</strong> All critical threads are checked every 30 seconds.
+                                </div>
+                                
+                                <ul>
+                                    <li><strong>Heartbeat Control:</strong> Special heartbeat system for scanner thread, "frozen" alarm if no data for 60 seconds.</li>
+                                    <li><strong>Automatic Restart:</strong> If a crashed thread is detected, it's automatically restarted.</li>
+                                    <li><strong>Maximum Attempts:</strong> Each thread has a maximum of 3 restart attempts.</li>
+                                    <li><strong>State-Safe:</strong> Position data and strategy state are preserved during restarts.</li>
+                                </ul>
+                                
+                                <p><strong>Self-Healing Layers:</strong></p>
+                                <ol>
+                                    <li><strong>Pre-Trade Validation:</strong> Balance check, risk analysis, maximum position limit.</li>
+                                    <li><strong>Real-Time Monitoring:</strong> Price spike detection, anomaly detection, P&L tracking.</li>
+                                    <li><strong>Emergency Protocols:</strong> Global stop mechanism, force close capability.</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#stability2">
+                                Are there measures against file corruption?
+                            </button>
+                        </h2>
+                        <div id="stability2" class="accordion-collapse collapse" data-bs-parent="#stabilityAccordion">
+                            <div class="accordion-body">
+                                <p>Yes, file integrity is ensured with <span class="technical-term">Atomic Write</span> I/O guarantee:</p>
+                                
+                                <div class="stability-highlight">
+                                    <strong>⚛️ Atomic Operations:</strong> Critical operations either completely succeed or are treated as if they never happened.
+                                </div>
+                                
+                                <ul>
+                                    <li><strong>Transactional File Operations:</strong> Write to temporary file, verify, then atomic swap.</li>
+                                    <li><strong>Crash Recovery:</strong> Data consistency is maintained even during power outages or system crashes.</li>
+                                    <li><strong>ACID Properties:</strong> Atomicity, Consistency, Isolation, Durability guarantee.</li>
+                                    <li><strong>Sync Guarantee:</strong> fsync is used to ensure data is written to disk.</li>
+                                </ul>
+                                
+                                <p><strong>Example Flow:</strong></p>
+                                <ol>
+                                    <li>Data is written to temporary file (.tmp)</li>
+                                    <li>Disk synchronization is performed (fsync)</li>
+                                    <li>Atomic replacement with original file (rename)</li>
+                                    <li>Temporary file is deleted on error</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#stability3">
+                                How are "orphan" positions managed during connection interruptions?
+                            </button>
+                        </h2>
+                        <div id="stability3" class="accordion-collapse collapse" data-bs-parent="#stabilityAccordion">
+                            <div class="accordion-body">
+                                <p>The <span class="technical-term">Orphan Recovery</span> system automatically manages orphaned positions during connection interruptions:</p>
+                                
+                                <ul>
+                                    <li><strong>Fast Detection:</strong> Connection disconnection is detected within 5 seconds.</li>
+                                    <li><strong>Automatic Synchronization:</strong> When connection returns, position status is automatically synchronized.</li>
+                                    <li><strong>State Recovery:</strong> System state at crash time is preserved and can be restored.</li>
+                                    <li><strong>Manual Override:</strong> Manual intervention is provided when necessary.</li>
+                                </ul>
+                                
+                                <div class="stability-highlight">
+                                    <strong>🛡️ 100% Recovery Success:</strong> No position loss during connection interruptions.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- System Configuration & Technical Parameters Category -->
+            <div class="faq-category">
+                <div class="category-header">
+                    <div class="category-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h2 class="category-title">System Configuration & Technical Parameters</h2>
+                </div>
+                
+                <div class="accordion" id="usageAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#usage1">
+                                What are Sentralyx timeframe configurations?
+                            </button>
+                        </h2>
+                        <div id="usage1" class="accordion-collapse collapse show" data-bs-parent="#usageAccordion">
+                            <div class="accordion-body">
+                                <p>Sentralyx <strong>Multi-Timeframe (MTF)</strong> analysis engine supports the following technical configurations:</p>
+                                
+                                <ul>
+                                    <li><strong>Scalping Modules (1m, 5m):</strong> Optimized for high-frequency data processing with low latency analysis.</li>
+                                    <li><strong>Intraday Modules (15m, 1h):</strong> Standard configuration for balanced signal density and trading frequency.</li>
+                                    <li><strong>Swing Modules (4h, 1d):</strong> High accuracy calculations for long-term trend analysis.</li>
+                                </ul>
+                                
+                                <p><strong>MTF Confirmation Algorithm:</strong> Mathematical correlation of signals from multiple timeframes calculates the confidence score of trading decisions.</p>
+                                
+                                <div class="stability-highlight">
+                                    <strong>📊 Technical Note:</strong> System defaults to running 15m and 1h modules synchronously.
+                                </div>
+                                
+                                <p class="text-muted mt-3"><em>These settings vary according to market conditions and are the user's responsibility.</em></p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#usage2">
+                                How are risk management parameters configured?
+                            </button>
+                        </h2>
+                        <div id="usage2" class="accordion-collapse collapse" data-bs-parent="#usageAccordion">
+                            <div class="accordion-body">
+                                <p>Technical literature-accepted parameter ranges for Sentralyx risk management engine:</p>
+                                
+                                <ul>
+                                    <li><strong>Stop Loss Threshold:</strong> 1.5% - 3.0% (can be automatically adjusted according to market volatility index)</li>
+                                    <li><strong>Take Profit Threshold:</strong> 3.0% - 6.0% (Risk/Reward ratio minimum 1:2)</li>
+                                    <li><strong>Position Size Algorithm:</strong> 2-5% of total capital (dynamic calculation)</li>
+                                    <li><strong>Daily Loss Limit:</strong> Daily maximum 5% capital protection limit</li>
+                                    <li><strong>Max Duration:</strong> 240 minutes (4 hours) automatic closing timer</li>
+                                </ul>
+                                
+                                <p><strong>System Validation:</strong> Risk parameters are checked by Pre-Trade Validation layer before each trade.</p>
+                                
+                                <p class="text-muted mt-3"><em>These settings vary according to market conditions and are the user's responsibility.</em></p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#usage3">
+                                Technical Analysis Modules Available with Sentralyx
+                            </button>
+                        </h2>
+                        <div id="usage3" class="accordion-collapse collapse" data-bs-parent="#usageAccordion">
+                            <div class="accordion-body">
+                                <p>Mathematical equivalents of technical analysis modules integrated in Sentralyx engine:</p>
+                                
+                                <p><strong>Trend Analysis Modules:</strong></p>
+                                <ul>
+                                    <li><span class="technical-term">MACD (12, 26, 9)</span> - Moving average convergence/divergence algorithm</li>
+                                    <li><span class="technical-term">Moving Averages (20, 50)</span> - Exponential and simple moving average calculation engine</li>
+                                    <li><span class="technical-term">ADX</span> - Average Directional Index trend strength measurement algorithm</li>
+                                </ul>
+                                
+                                <p><strong>Mean Reversion Modules:</strong></p>
+                                <ul>
+                                    <li><span class="technical-term">RSI (14)</span> - Relative Strength Index oscillator (30/70 threshold)</li>
+                                    <li><span class="technical-term">Bollinger Bands</span> - Standard deviation based price channel calculation</li>
+                                    <li><span class="technical-term">Stochastic Oscillator</span> - %K and %D lines momentum analysis</li>
+                                </ul>
+                                
+                                <p><strong>Volume Analysis Modules:</strong></p>
+                                <ul>
+                                    <li><span class="technical-term">Volume Profile</span> - Price/volume distribution histogram algorithm</li>
+                                    <li><span class="technical-term">On-Balance Volume</span> - Flow direction calculation engine</li>
+                                </ul>
+                                
+                                <div class="stability-highlight">
+                                    <strong>💡 Technical Note:</strong> Modules work not individually, but through signal correlation matrix.
+                                </div>
+                                
+                                <p class="text-muted mt-3"><em>These settings vary according to market conditions and are the user's responsibility.</em></p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#usage4">
+                                How does Sentralyx backtest engine work?
+                            </button>
+                        </h2>
+                        <div id="usage4" class="accordion-collapse collapse" data-bs-parent="#usageAccordion">
+                            <div class="accordion-body">
+                                <p>Technical validation procedure for Sentralyx backtest engine:</p>
+                                
+                                <ol>
+                                    <li><strong>Data Set Preparation:</strong> Minimum 6-month OHLCV data format (tick-by-tick supported)</li>
+                                    <li><strong>Strategy Definition:</strong> Algorithmic definition of entry/exit rules</li>
+                                    <li><strong>Parameter Optimization:</strong> Grid search algorithm for scanning parameter space</li>
+                                    <li><strong>Walk-Forward Validation:</strong> Out-of-sample test for overfitting control</li>
+                                    <li><strong>Risk Metrics:</strong> Maximum drawdown, Sharpe ratio, Sortino ratio calculations</li>
+                                </ol>
+                                
+                                <p><strong>Performance Metrics (Technical Reference):</strong></p>
+                                <ul>
+                                    <li>Win Rate: 60%+ (statistical significance threshold)</li>
+                                    <li>Profit Factor: 1.5+ (profit/loss ratio)</li>
+                                    <li>Max Drawdown: Below 20% (risk tolerance)</li>
+                                    <li>Sharpe Ratio: 1.0+ (risk-adjusted return)</li>
+                                </ul>
+                                
+                                <p class="text-muted mt-3"><em>These settings vary according to market conditions and are the user's responsibility.</em></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Mini Disclaimer -->
+                <div class="text-center mt-4">
+                    <small class="text-muted">
+                        <i class="fas fa-info-circle me-2"></i>
+                        Note: All values in this section are for example purposes. Sentralyx does not recommend any parameters.
+                    </small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Legal Disclaimer -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="alert alert-warning" style="background: rgba(255, 193, 7, 0.1); border: 1px solid #ffc107; border-radius: 10px; padding: 20px;">
+                <div class="d-flex align-items-start">
+                    <i class="fas fa-exclamation-triangle me-3" style="color: #ffc107; font-size: 1.5rem; margin-top: 2px;"></i>
+                    <div>
+                        <h5 class="mb-2" style="color: #ffc107; font-weight: 600;">Legal Disclaimer</h5>
+                        <p class="mb-0 text-secondary">
+                            Sentralyx is a trading terminal and does not provide investment advisory services. The information contained herein is provided solely to explain the technical features of the software. It does not constitute investment advice. You are solely responsible for your financial decisions. Cryptocurrency markets involve high risk.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="text-center">
+                <h2 class="display-5 mb-4">Still have questions?</h2>
+                <p class="lead text-secondary mb-4">
+                    For technical support and more information, reach us on Telegram.
+                </p>
+                <a href="https://t.me/sentralyx_bot" target="_blank" class="cta-button">
+                    <i class="fab fa-telegram-plane"></i>
+                    Contact on Telegram
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Legal Disclaimer -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="alert alert-warning" style="background: rgba(255, 193, 7, 0.1); border: 1px solid #ffc107; border-radius: 10px; padding: 20px;">
+                <div class="d-flex align-items-start">
+                    <i class="fas fa-exclamation-triangle me-3" style="color: #ffc107; font-size: 1.5rem; margin-top: 2px;"></i>
+                    <div>
+                        <h5 class="mb-2" style="color: #ffc107; font-weight: 600;">Legal Disclaimer</h5>
+                        <p class="mb-0 text-secondary">
+                            Sentralyx is a trading terminal and does not provide investment advisory services. The information contained herein is provided solely to explain the technical features of the software. It does not constitute investment advice. You are solely responsible for your financial decisions. Cryptocurrency markets involve high risk.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="footer-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/main.js"></script>
+    <script>
+        // Load header and footer
+        fetch('footer.html')
+            .then(async (response) => {
+                const buffer = await response.arrayBuffer();
+                return new TextDecoder('utf-8').decode(buffer);
+            })
+            .then(data => {
+                document.getElementById('footer-container').innerHTML = data;
+            })
+            .catch(error => console.error('Footer loading failed:', error));
+    </script>
+</body>
+</html>

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="canonical" href="https://www.sentralyx.com/ru/faq.html">
+
+    <title>Sentralyx | Часто задаваемые вопросы — техническая поддержка и руководство пользователя</title>
+    <meta name="description" content="FAQ по Sentralyx: безопасность, устойчивость, хранение API‑учётных данных, локальная архитектура, отчётность и принципы эксплуатации.">
+    <meta name="keywords" content="Sentralyx FAQ, безопасность, техническая поддержка, стабильность, watchdog, atomic write, шифрование, торговый терминал">
+
+    <link rel="icon" type="image/x-icon" href="../sentralyx_favicon.ico">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+
+    <style>
+        .faq-hero {
+            padding: 120px 0 60px;
+            background: radial-gradient(circle at top right, rgba(47, 177, 127, 0.12), transparent);
+            position: relative;
+        }
+
+        .faq-section { padding: 80px 0; }
+
+        .faq-category {
+            background: var(--panel-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--accent-blue);
+        }
+
+        .category-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--signal-buy));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+            margin-right: 20px;
+        }
+
+        .category-title {
+            color: var(--text-main);
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .accordion-item {
+            background: var(--panel-dark);
+            border: 1px solid var(--border-color);
+            margin-bottom: 10px;
+            border-radius: 10px !important;
+            overflow: hidden;
+        }
+
+        .accordion-button {
+            background: var(--panel-dark);
+            color: var(--text-main);
+            border: none;
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 18px 20px;
+            transition: all 0.3s ease;
+        }
+
+        .accordion-button:not(.collapsed) {
+            background: linear-gradient(135deg, var(--accent-blue), var(--signal-buy));
+            color: white;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .accordion-button:focus {
+            box-shadow: 0 0 0 0.25rem rgba(52, 152, 219, 0.25);
+            border: none;
+        }
+
+        .accordion-body {
+            background: var(--panel-dark);
+            color: var(--text-secondary);
+            padding: 22px;
+            line-height: 1.75;
+        }
+
+        .technical-term {
+            background: rgba(52, 152, 219, 0.1);
+            border: 1px solid var(--accent-blue);
+            border-radius: 6px;
+            padding: 3px 8px;
+            color: var(--accent-blue);
+            font-weight: 700;
+            display: inline-block;
+        }
+
+        .cta-section {
+            padding: 80px 0;
+            background: radial-gradient(circle at center, rgba(52, 152, 219, 0.10), transparent);
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--signal-buy));
+            color: white;
+            padding: 14px 28px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 800;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(52, 152, 219, 0.3);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <header id="main-header"></header>
+
+    <section class="faq-hero">
+        <div class="container text-center">
+            <h1 class="display-4 text-main mb-3">Часто задаваемые вопросы</h1>
+            <p class="lead text-secondary mb-0">Технические ответы о безопасности, устойчивости и принципах работы Sentralyx.</p>
+        </div>
+    </section>
+
+    <section class="faq-section">
+        <div class="container">
+            <div class="faq-category">
+                <div class="category-header">
+                    <div class="category-icon"><i class="fas fa-user-shield"></i></div>
+                    <h2 class="category-title">Безопасность и конфиденциальность</h2>
+                </div>
+
+                <div class="accordion" id="secAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q1">
+                                Как защищаются мои API‑учётные данные?
+                            </button>
+                        </h2>
+                        <div id="q1" class="accordion-collapse collapse" data-bs-parent="#secAccordion">
+                            <div class="accordion-body">
+                                <p>Sentralyx ориентирован на <span class="technical-term">local‑first</span> и принцип наименьших привилегий:</p>
+                                <ul>
+                                    <li><strong>Шифрование:</strong> чувствительные значения должны храниться в зашифрованном виде на устройстве пользователя.</li>
+                                    <li><strong>Least privilege:</strong> используйте торговые права без вывода средств.</li>
+                                    <li><strong>IP‑whitelist:</strong> включайте привязку по IP на стороне биржи.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q2">
+                                Хранятся ли мои данные в облаке?
+                            </button>
+                        </h2>
+                        <div id="q2" class="accordion-collapse collapse" data-bs-parent="#secAccordion">
+                            <div class="accordion-body">
+                                <p><strong>По умолчанию — нет.</strong> Конфигурации стратегий и ключевые параметры рассчитаны на хранение локально. Это снижает риски утечек и зависимость от внешних посредников.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-category">
+                <div class="category-header">
+                    <div class="category-icon"><i class="fas fa-microchip"></i></div>
+                    <h2 class="category-title">Стабильность и отказоустойчивость</h2>
+                </div>
+
+                <div class="accordion" id="stabilityAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q3">
+                                Что происходит при потере соединения?
+                            </button>
+                        </h2>
+                        <div id="q3" class="accordion-collapse collapse" data-bs-parent="#stabilityAccordion">
+                            <div class="accordion-body">
+                                <p>В торговых системах критично, чтобы защитные ордера сохранялись на стороне биржи. Если вы используете биржевую защиту (например, SL/TP), они продолжают действовать независимо от состояния клиента.</p>
+                                <p class="mb-0"><strong>Важно:</strong> отправка новых ордеров может быть ограничена во время разрыва связи, но уже выставленные защитные уровни остаются активными у биржи.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q4">
+                                Что означают “Watchdog” и “Atomic Write”?
+                            </button>
+                        </h2>
+                        <div id="q4" class="accordion-collapse collapse" data-bs-parent="#stabilityAccordion">
+                            <div class="accordion-body">
+                                <ul class="mb-0">
+                                    <li><strong>Thread Watchdog:</strong> мониторинг жизнеспособности критических потоков и контролируемое восстановление при зависаниях.</li>
+                                    <li><strong>Atomic Write:</strong> предотвращение частичных записей — данные либо сохраняются целиком, либо не применяются вовсе.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-category">
+                <div class="category-header">
+                    <div class="category-icon"><i class="fas fa-chart-line"></i></div>
+                    <h2 class="category-title">Использование и отчётность</h2>
+                </div>
+
+                <div class="accordion" id="usageAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q5">
+                                Где смотреть отчёты по стратегиям и сделкам?
+                            </button>
+                        </h2>
+                        <div id="q5" class="accordion-collapse collapse" data-bs-parent="#usageAccordion">
+                            <div class="accordion-body">
+                                <p>В веб‑версии доступны страницы отчётности и истории:</p>
+                                <ul class="mb-0">
+                                    <li><a class="text-accent-blue text-decoration-none" href="../en/reports/">Performance Analytics</a> (английский)</li>
+                                    <li><a class="text-accent-blue text-decoration-none" href="../en/history/">Trade Execution History</a> (английский)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="alert alert-warning" style="background: rgba(255, 193, 7, 0.1); border: 1px solid #ffc107; border-radius: 10px; padding: 20px;">
+                <div class="d-flex align-items-start">
+                    <i class="fas fa-exclamation-triangle me-3" style="color: #ffc107; font-size: 1.5rem; margin-top: 2px;"></i>
+                    <div>
+                        <h5 class="mb-2" style="color: #ffc107; font-weight: 800;">Юридическое предупреждение</h5>
+                        <p class="mb-0 text-secondary">
+                            Sentralyx — торговый терминал и не предоставляет инвестиционные консультации. Информация на страницах предназначена для описания технических возможностей. Криптовалютные рынки связаны с высоким риском.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <div class="text-center">
+                <h2 class="display-5 mb-3 text-main">Нужна помощь?</h2>
+                <p class="lead text-secondary mb-4">Для технической поддержки и вопросов по продукту свяжитесь с нами в Telegram.</p>
+                <a href="https://t.me/sentralyx_bot" target="_blank" class="cta-button">
+                    <i class="fab fa-telegram-plane"></i>Написать в Telegram
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <div id="footer-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/main.js"></script>
+    <script>
+        fetch('footer.html')
+            .then(async (response) => {
+                const buffer = await response.arrayBuffer();
+                return new TextDecoder('utf-8').decode(buffer);
+            })
+            .then(data => {
+                document.getElementById('footer-container').innerHTML = data;
+            })
+            .catch(error => console.error('Не удалось загрузить футер:', error));
+    </script>
+</body>
+</html>
